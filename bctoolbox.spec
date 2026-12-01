@@ -47,6 +47,7 @@ BuildOption:	-DENABLE_PQCRYPTO:BOOL=ON
 %patchlist
 bctoolbox-mbedtls.patch
 bctoolbox-decaf-shared.patch
+bctoolbox-5.3.6-cmake-fix_cmake_path.patch
 # don't install unit tester
 %if %{with unit_tests} && ! %{with unit_tests_install}
 bctoolbox-5.4.50-dont-install-tester.patch
