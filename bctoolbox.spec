@@ -41,10 +41,8 @@ BuildOption:	-DCONFIG_PACKAGE_LOCATION:PATH=%{_datadir}/cmake/%{name}
 BuildOption:	-DENABLE_PQCRYPTO:BOOL=ON
 
 %patchlist
-bctoolbox-5.3.6-cmake-fix_cmake_path.patch
-bctoolbox-5.3.6-cmake-fix-version.patch
-https://git.pld-linux.org/?p=packages/bctoolbox.git;a=blob_plain;f=bctoolbox-mbedtls.patch
-https://git.pld-linux.org/?p=packages/bctoolbox.git;a=blob_plain;f=bctoolbox-decaf-shared.patch
+bctoolbox-mbedtls.patch
+bctoolbox-decaf-shared.patch
 # don't install unit tester
 %if %{with unit_tests} && ! %{with unit_tests_install}
 bctoolbox-5.4.50-dont-install-tester.patch
