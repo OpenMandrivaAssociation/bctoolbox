@@ -10,7 +10,9 @@
 	|cmake\\(mbedtls\\)|cmake\\(MbedTLS\\)
 
 %bcond mbedtls			1
-%bcond decaf			1
+# libdecaf is not in current cooker repositories. X25519 and X448 stay
+# off until that package is published; bzrtp checks the runtime algorithm list.
+%bcond decaf			0
 %bcond strict			0
 %bcond unit_tests		1
 %bcond unit_tests_install	0
@@ -31,11 +33,13 @@ BuildRequires:	pkgconfig(mbedtls)
 BuildRequires:	pkgconfig(ncurses)
 BuildRequires:	pkgconfig(liboqs)
 BuildRequires:	pkgconfig(zlib)
-BuildRequires:	libdecaf-devel
+%if %{with decaf}
+BuildRequires:	cmake(Decaf)
+%endif
 
 BuildSystem:	cmake
 BuildOption:	-DENABLE_STRICT:BOOL=%{?with_strict:ON}%{?!with_strict:OFF}
-BuildOption:	-DENABLE_DECAF:BOOL=%{?with_defac:ON}%{?!with_decaf:OFF}
+BuildOption:	-DENABLE_DECAF:BOOL=%{?with_decaf:ON}%{?!with_decaf:OFF}
 BuildOption:	-DENABLE_UNIT_TESTS:BOOL=%{?with_unit_tests:ON}%{?!with_unit_tests:OFF}
 BuildOption:	-DCONFIG_PACKAGE_LOCATION:PATH=%{_datadir}/cmake/%{name}
 BuildOption:	-DENABLE_PQCRYPTO:BOOL=ON
